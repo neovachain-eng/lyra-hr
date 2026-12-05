@@ -1,0 +1,90 @@
+<Window x:Class="LyraHR.HomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="نُوا" Width="1000" Height="720" MinWidth="760" MinHeight="620"
+        WindowStartupLocation="CenterScreen" FlowDirection="RightToLeft"
+        Background="#F4F7FC" Foreground="#172033" FontFamily="Segoe UI">
+  <Window.Resources>
+    <LinearGradientBrush x:Key="NovaGradient" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#172554" Offset="0"/>
+      <GradientStop Color="#1D4ED8" Offset="0.62"/>
+      <GradientStop Color="#0891B2" Offset="1"/>
+    </LinearGradientBrush>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="18,11"/>
+      <Setter Property="Margin" Value="5"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="24">
+    <Border Background="White" CornerRadius="26" Padding="30">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Width="76" Height="76" CornerRadius="18" Background="#EAF1FF" Padding="8">
+            <Grid>
+              <TextBlock x:Name="BrandPlaceholder" Text="ن" FontSize="42" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Image x:Name="BrandLogoImage" Stretch="Uniform" Visibility="Collapsed"/>
+            </Grid>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="18,0,0,0">
+            <TextBlock Text="نُوا" FontSize="31" FontWeight="Bold" Foreground="#172554"/>
+            <TextBlock Text="سامانه هوشمند مدیریت تردد با اثر انگشت" FontSize="14" Foreground="#64748B" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Background="{StaticResource NovaGradient}" CornerRadius="22" Margin="0,24,0,22" Padding="28">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="ساعت" Foreground="#DBEAFE" FontSize="14" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="ClockText" Text="۰۰:۰۰:۰۰" FontSize="76" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,5"/>
+            <TextBlock x:Name="DateText" Text="۱۴۰۵/۰۱/۰۱" FontSize="18" Foreground="#E0F2FE" HorizontalAlignment="Center"/>
+            <Border x:Name="DeviceStatusBadge" Background="#26F59E0B" BorderBrush="#40FFFFFF"
+                    BorderThickness="1" CornerRadius="13" Padding="15,9" Margin="0,18,0,0"
+                    HorizontalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="HomeDeviceStatusDot" Width="9" Height="9" Fill="#F59E0B"
+                         Margin="0,0,9,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="HomeDeviceStatusText" Text="در حال بررسی اتصال دستگاه..."
+                           Foreground="White" FontSize="13" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <Border x:Name="PublicAttendancePanel" Grid.Row="2" Background="#F1F5F9" CornerRadius="18" Padding="18" Visibility="Collapsed">
+          <StackPanel>
+            <TextBlock Text="ثبت تردد با شماره پرسنلی" FontSize="17" FontWeight="Bold" Foreground="#172554" Margin="4"/>
+            <TextBlock Text="شماره پرسنلی خود را وارد کنید؛ نوع تردد بر اساس آخرین ثبت امروز تعیین می‌شود." FontSize="12" Foreground="#64748B" Margin="4,0,4,8"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBox x:Name="EmployeeNumberBox" Height="48" FontSize="18" Padding="12" VerticalContentAlignment="Center" Margin="4" ToolTip="شماره پرسنلی"/>
+              <Button Grid.Column="1" Content="ثبت تردد" Click="RegisterByNumber_Click" Background="#2563EB" Foreground="White" MinWidth="140"/>
+            </Grid>
+            <TextBlock x:Name="AttendanceFeedbackText" Text="" FontSize="13" FontWeight="SemiBold" Margin="5,6,5,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,10">
+          <Button Content="ورود به پنل مدیریت" Click="OpenAdmin_Click" Background="#172554" Foreground="White" MinWidth="190"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" HorizontalAlignment="Center" Margin="0,16,0,0">
+          <TextBlock Text="Lyra" FontSize="16" FontWeight="Bold" Foreground="#1D4ED8" HorizontalAlignment="Center"/>
+          <TextBlock Text="lyradev.ir" FontSize="12" Foreground="#2563EB" HorizontalAlignment="Center"/>
+          <TextBlock Text="طراحی و توسعه نرم‌افزار: لایرا" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

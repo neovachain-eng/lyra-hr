@@ -1,0 +1,27 @@
+<Window x:Class="LyraHR.EmployeeDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="اطلاعات کارمند" Width="480" SizeToContent="Height" WindowStartupLocation="CenterOwner" FlowDirection="RightToLeft" ResizeMode="NoResize" Background="#F8FAFC">
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="اطلاعات کارمند" FontSize="22" FontWeight="Bold" Margin="4,0,4,12"/>
+    <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="شماره پرسنلی *"/><TextBox x:Name="NumberBox"/></StackPanel>
+      <StackPanel Grid.Column="1"><TextBlock Text="نام *"/><TextBox x:Name="FirstBox"/></StackPanel>
+    </Grid>
+    <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="نام خانوادگی *"/><TextBox x:Name="LastBox"/></StackPanel>
+      <StackPanel Grid.Column="1"><TextBlock Text="واحد / دپارتمان"/><TextBox x:Name="DepartmentBox"/></StackPanel>
+    </Grid>
+    <Grid Grid.Row="3"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="عنوان شغلی"/><TextBox x:Name="JobBox"/></StackPanel>
+      <StackPanel Grid.Column="1"><TextBlock Text="موبایل"/><TextBox x:Name="MobileBox"/></StackPanel>
+    </Grid>
+    <Grid Grid.Row="4"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="ایمیل"/><TextBox x:Name="EmailBox"/></StackPanel>
+      <StackPanel Grid.Column="1"><TextBlock Text="وضعیت"/><ComboBox x:Name="StatusBox"><ComboBoxItem Content="فعال"/><ComboBoxItem Content="غیرفعال"/></ComboBox></StackPanel>
+    </Grid>
+    <StackPanel Grid.Row="5"><TextBlock Text="شناسه ثبت‌شده اثر انگشت"/><TextBox x:Name="FingerprintBox" IsReadOnly="True" Background="#E2E8F0"/></StackPanel>
+    <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,14,0,0">
+      <Button Content="ذخیره" IsDefault="True" Click="Save_Click" Background="#2563EB" Foreground="White"/>
+      <Button Content="انصراف" IsCancel="True"/>
+    </StackPanel>
+  </Grid>
+</Window>

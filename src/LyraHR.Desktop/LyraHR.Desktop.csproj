@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LyraHR</AssemblyName>
+    <RootNamespace>LyraHR</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('..\..\assets\branding\nova-logo.ico')">..\..\assets\branding\nova-logo.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\branding\nova-logo.png" Condition="Exists('..\..\assets\branding\nova-logo.png')">
+      <Link>assets\branding\nova-logo.png</Link>
+    </Resource>
+    <Resource Include="..\..\assets\branding\nova-logo.ico" Condition="Exists('..\..\assets\branding\nova-logo.ico')">
+      <Link>assets\branding\nova-logo.ico</Link>
+    </Resource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+  </ItemGroup>
+</Project>
